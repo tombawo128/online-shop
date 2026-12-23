@@ -133,7 +133,7 @@ export function StoreProvider({ children }) {
       return undefined;
     }
 
-    const applySession = (activeSession) => {
+    const applySession = async (activeSession) => {
       setSession(activeSession || null);
       if (!activeSession?.user) {
         setUser(null);
@@ -170,7 +170,6 @@ export function StoreProvider({ children }) {
         .order('created_at', { ascending: false });
       if (!ordersError) setOrders(orderRows || []);
       else console.warn('Could not load customer orders:', ordersError);
-      });
     };
 
     supabase.auth.getSession().then(({ data, error }) => {
@@ -477,7 +476,6 @@ export function StoreProvider({ children }) {
         // Orders
         orders,
         saveOrder,
-        updateOrderStatus,
 
         // Customer account
         user,

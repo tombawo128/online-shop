@@ -747,3 +747,6 @@ input,select,textarea{font-size:16px}
 
 @media(prefers-reduced-motion:reduce){
 *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+.review-form-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:24px}
+.review-form-grid .full-span{grid-column:1/-1}

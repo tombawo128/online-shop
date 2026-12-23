@@ -57,4 +57,4 @@ set public = true,
 -- Do not add permissive "authenticated can write" or "anyone can read orders" policies here.
 -- Database access remains denied by RLS until the security migration is applied.
 
--- The production catalogue starts empty. Add real products through the administrator dashboard.
+-- The production catalogue starts empty. Manage products through trusted database tooling.

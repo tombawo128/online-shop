@@ -1,6 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
-import { config } from './config.js';
 import Header from './components/header.jsx';
 import Footer from './components/footer.jsx';
 import CartDrawer from './components/cartdrawer.jsx';

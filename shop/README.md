@@ -8,11 +8,10 @@ Urban Thread is a responsive fashion storefront for women's and men's clothing, 
 - Product detail pages with colour and size selection
 - Cart, wishlist, checkout and WhatsApp order handoff
 - Customer accounts, private delivery profiles and order history
-- Administrator workspace for products, orders, stock and review moderation
 - Supabase Storage product image uploads with type and size validation
 - Server-validated order creation and database-calculated totals
 - Variant-level stock tracking with atomic stock decrement and restoration on cancellation
-- Verified-purchase customer reviews with administrator moderation
+- Verified-purchase customer reviews
 - Newsletter subscriber capture
 - Accessible form labels, validation, and loading/error feedback
 
@@ -38,7 +37,6 @@ Create `.env` in the `shop` directory:
 VITE_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
 VITE_SUPABASE_ANON_KEY=YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY
 VITE_SELLER_WHATSAPP=2340000000000
-VITE_ADMIN_PATH=/admin
 ```
 
 The publishable/anon key is intended for browser use. Never put a Supabase service-role or secret key in a `VITE_*` variable or client-side code. Database Row Level Security and trusted database functions enforce access.
@@ -49,30 +47,19 @@ Use a dedicated Supabase project for Urban Thread. For a new project:
 
 1. Run `shop/supabase.sql` once in the Supabase SQL Editor to create the base schema.
 2. Apply the migration files in `shop/supabase/migrations/` in filename order.
-3. In the SQL Editor, authorize the exact owner email (replace the example):
-
-   ```sql
-   insert into public.store_admin_setup (singleton, authorized_email)
-   values (true, lower('owner@example.com'));
-   ```
-
-4. Create the account through storefront signup using that email and confirm it.
-5. Sign in and visit `/admin` to claim the one-time administrator slot.
-6. Add real products and stock through the administrator workspace.
-
-The database allows one permanent administrator claim. The owner email must be authorized privately before signup; public users cannot grant themselves administrator access.
+3. Manage catalogue records and stock directly through the Supabase project dashboard or trusted database tooling. The storefront does not expose an administrator panel or administrator registration flow.
 
 For an existing database, inspect the migrations against the live schema before applying them. Do not rerun the bootstrap SQL against a populated production catalogue.
 
 ## Data and security model
 
 - Active products are publicly readable; product writes require the database-verified administrator role.
-- Orders are readable by their owner and administrators. Direct browser inserts are revoked; the `place_store_order` function validates products, variants, quantities, discounts and shipping, then calculates authoritative totals.
+- Customers can read only their own orders. Direct browser inserts are revoked; the `place_store_order` function validates products, variants, quantities, discounts and shipping, then calculates authoritative totals.
 - Inventory is decremented in the same transaction as order creation and restored when an eligible order is cancelled.
 - Customer delivery profiles are private to their authenticated owner.
-- Reviews require a qualifying purchase and remain pending until administrator approval.
-- Product images are publicly readable; upload, update and delete operations require administrator access. Uploads are limited to 5 MB and JPEG, PNG, WEBP or AVIF.
-- Newsletter addresses can be submitted publicly; only administrators can read the subscriber list.
+- Reviews require a qualifying purchase and are stored for moderation outside the customer storefront.
+- Product images are publicly readable; storage writes remain restricted to trusted database operators. Uploads are limited to 5 MB and JPEG, PNG, WEBP or AVIF.
+- Newsletter addresses can be submitted publicly; subscriber data remains restricted to trusted database operators.
 
 ## Quality checks
 
@@ -94,14 +81,15 @@ Configure the Vercel project with `shop` as its Root Directory. Add the environm
 Release checks should include:
 - Production build and automated tests
 - Supabase RLS and database-function review
-- Owner signup and one-time administrator claim
+- Customer authentication and order ownership
 - Customer authentication and order ownership
 - Order total validation and inventory decrement/restoration
-- Product image upload and access control
+- Product catalogue read access and storage access control
 - Mobile and desktop storefront checks
 
 ## Explicitly not included
 
+- Administrator panel, administrator login shortcut or administrator registration flow
 - Payment gateway or card processing
 - Automated email campaigns/newsletter provider
 - Browser-only demo catalogue or demo administrator credentials

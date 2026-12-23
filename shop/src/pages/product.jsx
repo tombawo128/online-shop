@@ -488,7 +488,7 @@ function ProductReviews({ productId, user }) {
           </article>
         )) : <p className="section-desc">No published reviews yet. Reviews are accepted from verified customers.</p>}
       </div>
-      <form className="admin-grid-form" onSubmit={submitReview}>
+      <form className="review-form-grid" onSubmit={submitReview}>
         <h3>Write a review</h3>
         <div className="form-group">
           <label htmlFor="review-rating">Rating</label>

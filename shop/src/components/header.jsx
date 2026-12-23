@@ -152,13 +152,6 @@ export default function Header() {
 
           {/* Right Action Icons */}
           <div className="header-actions">
-            {/* Admin Badge ONLY for logged-in Administrator */}
-            {user?.role === 'admin' && (
-              <Link to="/admin" className="header-admin-pill" title="Studio Admin Control">
-                <span>Admin Studio</span>
-              </Link>
-            )}
-
             {/* Wishlist Link */}
             <Link to="/account" className="action-icon-btn" aria-label="Saved Wishlist" title="Wishlist">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -203,21 +196,9 @@ export default function Header() {
                   <div className="popover-user-info">
                     <strong>{user.name}</strong>
                     <span className="popover-email">{user.email}</span>
-                    {user.role === 'admin' && (
-                      <span className="popover-badge-admin">Administrator</span>
-                    )}
                   </div>
 
                   <hr className="popover-divider" />
-
-                  {user.role === 'admin' && (
-                    <>
-                      <Link to="/admin" className="popover-item popover-admin-highlight" onClick={() => setUserDropdownOpen(false)}>
-                        <span>⚡ Studio Admin Control</span>
-                      </Link>
-                      <hr className="popover-divider" />
-                    </>
-                  )}
 
                   <Link to="/account" className="popover-item" onClick={() => setUserDropdownOpen(false)}>
                     <span>👤 My Profile & Orders</span>
@@ -278,11 +259,6 @@ export default function Header() {
             <div className="mobile-user-card">
               <p className="mobile-user-greeting">Signed in as <strong>{user.name}</strong></p>
               <div className="mobile-btn-stack">
-                {user.role === 'admin' && (
-                  <Link to="/admin" className="btn btn-sm btn-admin-accent" onClick={() => setMobileMenuOpen(false)}>
-                    ⚡ Admin Studio Control
-                  </Link>
-                )}
                 <Link to="/account" className="btn btn-sm btn-ghost" onClick={() => setMobileMenuOpen(false)}>
                   My Account & Orders
                 </Link>

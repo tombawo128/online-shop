@@ -79,20 +79,13 @@ export default function AccountPage() {
           <div className="account-meta">
             <div className="account-name-badge">
               <h1>{user.name || 'Member'}</h1>
-              <span className={`role-pill ${user.role === 'admin' ? 'role-admin' : 'role-customer'}`}>
-                {user.role === 'admin' ? 'Store Administrator' : 'VIP Member'}
-              </span>
+              <span className="role-pill role-customer">VIP Member</span>
             </div>
             <p className="account-email">{user.email}</p>
           </div>
         </div>
 
         <div className="account-hero-actions">
-          {user.role === 'admin' && (
-            <Link to={config.adminPath} className="btn btn-admin-accent">
-              ⚡ Admin Panel
-            </Link>
-          )}
           <button onClick={handleLogout} className="btn btn-ghost btn-sm">
             Log Out
           </button>

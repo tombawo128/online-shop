@@ -14,7 +14,6 @@ const Cart = lazy(() => import('./pages/cart.jsx'));
 const Checkout = lazy(() => import('./pages/checkout.jsx'));
 const AuthPage = lazy(() => import('./pages/auth.jsx'));
 const AccountPage = lazy(() => import('./pages/account.jsx'));
-const Admin = lazy(() => import('./admin/admin.jsx'));
 const NotFound = lazy(() => import('./pages/notfound.jsx'));
 
 // Auto scroll to top on navigation
@@ -27,14 +26,10 @@ function ScrollToTop() {
 }
 
 export default function App() {
-  const location = useLocation();
-  const isAdmin = location.pathname.startsWith('/admin') ||
-    (config.adminPath !== '/admin' && location.pathname.startsWith(config.adminPath));
-
   return (
     <div className="site-wrapper">
       <ScrollToTop />
-      {!isAdmin && <Header />}
+      <Header />
       <CartDrawer />
       <ToastContainer />
 
@@ -55,14 +50,12 @@ export default function App() {
             <Route path="/signin" element={<AuthPage defaultMode="signin" />} />
             <Route path="/signup" element={<AuthPage defaultMode="signup" />} />
             <Route path="/account" element={<AccountPage />} />
-            <Route path="/admin" element={<Admin />} />
-            {config.adminPath !== '/admin' && <Route path={config.adminPath} element={<Admin />} />}
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
       </div>
 
-      {!isAdmin && <Footer />}
+      <Footer />
     </div>
   );
 }
